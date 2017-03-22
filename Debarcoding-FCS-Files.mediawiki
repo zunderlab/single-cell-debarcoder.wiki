@@ -16,11 +16,11 @@ Upon opening the debarcoder, you will be prompted to select a barcode key. Once 
 ==Parameter definitions==
 There are two user-adjustable parameters that contribute to the barcode deconvolution.
 ===Minimum Separation Cutoff===
-This number defines the minimum distance required between the "positive" and "negative" barcode channels on an individual cell in order for that cell to be assigned to a barcode, rather than discarded. The barcode intensities are rescaled such that the separations fall between 0 and 1. Below, the barcode intensities and separations are plotted for six rows of an FCS file. Note that Event 2 is likely debris since all barcode channels are low, and Event 6 is likely a doublet since more than 3 barcode channels are high; this is reflected in their low separation values. A separation cutoff of 0.3, for example, would keep cells 1, 3, 4, & 5 but discard events 2 & 6.
-[[https://github.com/nolanlab/single-cell-debarcoder/raw/master/plots/sep_defn.png]]
+This number defines the minimum distance required between the "positive" and "negative" barcode channels on an individual cell in order for that cell to be assigned to a barcode, rather than discarded. The barcode intensities are rescaled such that the separations fall between 0 and 1. Below, the barcode intensities and separations are plotted for six rows of an FCS file. Note that Event 2 is likely debris since all barcode channels are low, and Event 6 is likely a doublet since more than 3 barcode channels are high; this is reflected in their low separation values. A separation cutoff of 0.3, for example, would keep cells 1, 3, 4, & 5 but discard events 2 & 6. The default separation distance is set to be 0. Separation distance will be exported with fcs files so that the user may gate on separation distance in outside software.
+[[https://github.com/zunderlab/single-cell-debarcoder/raw/master/plots/sep_defn.png]]
 ===Mahalanobis Distance Threshold===
-After initial barcode assignment, the barcode populations can be trimmed based on Mahalanobis distance to exclude the outliers in each population. Below four biaxial plots of barcode 111000 are shown, and the cells are colored by Mahalanobis distance. For example, to exclude the red and orange cells, one would set the Mahalanobis threshold to 40. Note that Mahalanobis distances (and therefore the colors) are calculated based on all of the barcoding channels, but each plot only shows two of those channels at a time.
-[[https://github.com/nolanlab/single-cell-debarcoder/raw/master/plots/biax_labeled.png]]
+After initial barcode assignment, the barcode populations can be trimmed based on Mahalanobis distance to exclude the outliers in each population. The initial Mahalanobis distance is set to be the max Mahalanobis distance from the imported FCS files. Note that if the separation distance is adjusted, the Mahalanobis distance will reset to the new max value of Mahalanobis distance for the samples that are left given this new separation distance threshold. Below four biaxial plots of barcode 111000 are shown, and the cells are colored by Mahalanobis distance. For example, to exclude the red and orange cells, one would set the Mahalanobis threshold to 40. Note that Mahalanobis distances (and therefore the colors) are calculated based on all of the barcoding channels, but each plot only shows two of those channels at a time.
+[[https://github.com/zunderlab/single-cell-debarcoder/raw/master/plots/biax_labeled.png]]
 
 
 ==Using the plots to select the parameters==
@@ -28,11 +28,11 @@ After initial barcode assignment, the barcode populations can be trimmed based o
 ===Preliminary debarcoding===
 When you select an FCS file, a preliminary debarcoding is performed over a range of separation parameters. This may take a few moments. When it is finished, the panel on the right will display a histogram of total event counts binned by barcode separation. 
 
-[[https://github.com/nolanlab/single-cell-debarcoder/raw/master/plots/hist.png]]
+[[https://github.com/zunderlab/single-cell-debarcoder/raw/master/plots/hist.png]]
 
 Below this will be a plot of the yield for each barcode population as a function of separation cutoff. Clicking on any line in the plot will cause the label from the barcode key corresponding to that population to be displayed. 
 
-[[https://github.com/nolanlab/single-cell-debarcoder/raw/master/plots/separation.png]]
+[[https://github.com/zunderlab/single-cell-debarcoder/raw/master/plots/separation.png]]
 
 Use the yield profile from the preliminary debarcoding to enter an initial minimum separation cutoff. The goal is to filter out uncertain barcode assignments but still retain sufficiently large barcode populations; this is typically a value just below which the cell count of the barcode populations dramatically decreases. In the example shown here that would be a separation cutoff of 0.4-0.5. You may navigate back to this summary plot at any time by selecting the 'Separation' plot type.
 
@@ -40,27 +40,27 @@ Use the yield profile from the preliminary debarcoding to enter an initial minim
 
 Evaluate the minimum separation cutoff and Mahalanobis threshold by browsing through the 'Event' plots of different barcode populations. Both the raw intensities on an arcsinh scale and their re-scaled values are shown, and should look very similar.  '''Only events whose separations and distances meet the filtering criteria will be shown.''' It may be useful to use the ''zoom'' and ''pan'' tools to get a closer look. You can zoom in to a particular area by dragging a box around it.
 
-[[https://github.com/nolanlab/single-cell-debarcoder/blob/master/plots/zoom.png]] 
+[[https://github.com/zunderlab/single-cell-debarcoder/blob/master/plots/zoom.png]] 
 
 After zooming, you can scroll through the events by dragging with the pan tool. 
 
-[[https://github.com/nolanlab/single-cell-debarcoder/blob/master/plots/pan.png]] 
+[[https://github.com/zunderlab/single-cell-debarcoder/blob/master/plots/pan.png]] 
 
 Adjust the cutoffs if necessary, settling on the values for which all populations consist of cells in which positive and negative barcodes are well-separated, but without excluding more events than necessary. In contrast to the well-separated data above, below is what the 'Event' plot may look like if a too-lenient separation cutoff is chosen. By zooming in one can see there are numerous suspected doublets.
 
-[[https://github.com/nolanlab/single-cell-debarcoder/blob/master/plots/too_low.png]]
+[[https://github.com/zunderlab/single-cell-debarcoder/blob/master/plots/too_low.png]]
 
-[[https://github.com/nolanlab/single-cell-debarcoder/blob/master/plots/too_low_closeup.png]]
+[[https://github.com/zunderlab/single-cell-debarcoder/blob/master/plots/too_low_closeup.png]]
 
 ===Biaxial plots===
 
 The 'Single Biaxial' option creates a scatter plot of two barcode parameters of a single barcode population colored by either Mahalanobis distance or separation cutoff. The example below shows a plot of BC3 x BC4, which in population 110010 should both be negative. The separation cutoff is set at 0.3 and the Mahalanobis threshold is 30.
 
-[[https://github.com/nolanlab/single-cell-debarcoder/blob/master/plots/minsep03_mahal30.png]]
+[[https://github.com/zunderlab/single-cell-debarcoder/blob/master/plots/minsep03_mahal30.png]]
 
 Reducing the Mahalanobis threshold to 15 removes the blue events, and then adjusts the color scale to the new range. 
 
-[[https://github.com/nolanlab/single-cell-debarcoder/blob/master/plots/minsep03_mahal15.png]]
+[[https://github.com/zunderlab/single-cell-debarcoder/blob/master/plots/minsep03_mahal15.png]]
 
 The process of adjusting the separation cutoff and Mahalanobis threshold may be iterative.
 
@@ -70,7 +70,7 @@ A snapshot of all biaxial plots is also available via the 'All BC Biaxials' butt
 
 While browsing through the Event and Biaxial plots, at top of the figure is a bar graph that displays the total cell yield for each barcode population with the currently selected filtering parameters. The plot will automatically update when the filtering parameters are changed.
 
-[[https://github.com/nolanlab/single-cell-debarcoder/blob/master/plots/yield_bar.png]]
+[[https://github.com/zunderlab/single-cell-debarcoder/blob/master/plots/yield_bar.png]]
 
 
 ==Saving debarcoded FCS files==
