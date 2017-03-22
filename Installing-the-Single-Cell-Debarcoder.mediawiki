@@ -10,13 +10,13 @@ The Single Cell Debarcoder (SCD) for mass cytometry data is distributed as a sta
 
 ==Installing the Single Cell Debarcoder==
 
-The SCD is available  [https://github.com/nolanlab/single-cell-debarcoder/releases/latest here.]
+The SCD is available  [https://github.com/zunderlab/single-cell-debarcoder/releases/latest here.]
 
 Simply download and unzip the version corresponding to your operating system. You are now ready to [[Debarcoding FCS Files | debarcode FCS files.]]
 
 =Running the Single Cell Debarcoder in MATLAB=
 
-Download the source code, and also download the FCS reader and writer available in the [[MatlabCytofUtilities repository | https://github.com/nolanlab/MatlabCytofUtilities]]. To run the debarcoder, at the prompt type 
+Download the source code. To run the debarcoder, at the prompt type 
 
 <code> >> single_cell_debarcode_gui </code>
 
