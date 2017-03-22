@@ -1,6 +1,6 @@
 ==Inputs to the SCD==
 ===Barcode key===
-Prepare your barcode key before opening the Debarcoder. The barcode key is a spreadsheet that lists the masses of the barcode metals, the names of the barcode populations, and their corresponding binary key. A sample that demonstrates the format is available [single-cell-debarcoder/sample_files/sample_barcode_key.csv here.] When writing your key, keep in mind that the labels in the key will be used to name the final debarcoded FCS files.
+Prepare your barcode key before opening the Debarcoder. The barcode key is a spreadsheet that lists the masses of the barcode metals, the names of the barcode populations, and their corresponding binary key. A sample that demonstrates the format is available [https://github.com/zunderlab/single-cell-debarcoder/blob/master/sample_files/sample_barcode_key.csv here.] When writing your key, keep in mind that the labels in the key will be used to name the final debarcoded FCS files.
 
 Important notes on the formatting of the barcode key:
 * The barcode key must be saved as ''.csv.'' You can do this in Excel by making a spreadsheet and then choosing "Save As ..." and then selecting ''.csv'' in the "Format" menu.
