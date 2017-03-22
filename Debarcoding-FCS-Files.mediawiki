@@ -9,7 +9,7 @@ Important notes on the formatting of the barcode key:
 * Do not leave the top left cell of the key empty.
 
 ===FCS file===
-A sample barcoded FCS file whose barcode scheme corresponds to the sample key is available for download [https://github.com/nolanlab/single-cell-debarcoder/raw/master/sample_files/sample_barcoded_file.fcs here.]
+A sample barcoded FCS file whose barcode scheme corresponds to the sample key is available for download [https://github.com/zunderlab/single-cell-debarcoder/blob/master/sample_files/sample_barcoded_file.fcs here.]
 ==Opening the SCD and loading data==
 Upon opening the debarcoder, you will be prompted to select a barcode key. Once the main application window has opened, click on the 'Select FCS File' button to load your data. If at any point you edit your barcode key, you will need to re-load it into the debarcoder with the 'Change Key' button in order for that edit to take effect.
 
